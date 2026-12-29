@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>Personal Runner</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-pulse"></div>
+        <div>
+          <h1>Personal Runner</h1>
+          <p class="subtitle" id="header-status">Connecting…</p>
+        </div>
+      </div>
+      <div class="balance-badge" id="balance-badge">
+        <span class="balance-label">Balance</span>
+        <span class="balance-value" id="balance-value">$0.00</span>
+      </div>
+    </header>
+
+    <!-- Live Server Card -->
+    <section class="card server-card animate-in">
+      <div class="card-header">
+        <h2>🖥 Host Status</h2>
+        <span class="live-dot" id="live-indicator">LIVE</span>
+      </div>
+      <div class="grid-2" id="server-stats">
+        <div class="stat">
+          <span class="stat-label">Public IP</span>
+          <span class="stat-value" id="host-ip">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Country</span>
+          <span class="stat-value" id="host-country">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">City / ISP</span>
+          <span class="stat-value" id="host-city">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">CPU</span>
+          <span class="stat-value" id="host-cpu">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">RAM</span>
+          <span class="stat-value" id="host-ram">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Disk Free</span>
+          <span class="stat-value" id="host-disk">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Net In / Out</span>
+          <span class="stat-value" id="host-net">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Uptime</span>
+          <span class="stat-value" id="host-uptime">—</span>
+        </div>
+      </div>
+      <div class="progress-bars">
+        <div class="bar-row">
+          <span>CPU</span>
+          <div class="bar"><div class="bar-fill cpu" id="bar-cpu"></div></div>
+        </div>
+        <div class="bar-row">
+          <span>RAM</span>
+          <div class="bar"><div class="bar-fill ram" id="bar-ram"></div></div>
+        </div>
+        <div class="bar-row">
+          <span>Disk</span>
+          <div class="bar"><div class="bar-fill disk" id="bar-disk"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="card projects-card animate-in delay-1">
+      <div class="card-header">
+        <h2>📁 Active Projects</h2>
+        <span class="badge" id="project-count">0</span>
+      </div>
+      <div id="projects-list" class="projects-list">
+        <div class="empty-state" id="empty-projects">
+          <div class="empty-icon">📭</div>
+          <p>No active projects</p>
+          <p class="hint">Upload via the bot or use the button below</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="actions animate-in delay-2">
+      <button class="btn btn-primary" id="btn-refresh" onclick="forceRefresh()">
+        <span>🔄</span> Refresh
+      </button>
+      <button class="btn btn-success" id="btn-upload" onclick="openBotUpload()">
+        <span>📤</span> Upload Project
+      </button>
+      <button class="btn btn-info" id="btn-tutorial" onclick="showTutorial()">
+        <span>📖</span> Tutorial
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Updates every 2 s · AI auto-heal enabled</p>
+      <p id="last-update">Last update: —</p>
+    </footer>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div class="modal" id="project-modal">
+    <div class="modal-content animate-up">
+      <div class="modal-header">
+        <h3 id="modal-title">Project</h3>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="btn-stop" onclick="stopProject()">🛑 Stop & Delete</button>
+        <button class="btn btn-success" id="btn-extend" onclick="extendProject()">➕ Extend +1h</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
